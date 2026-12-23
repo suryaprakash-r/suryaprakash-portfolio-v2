@@ -1,0 +1,229 @@
+
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Services | Suryaprakash R{% endblock %}
+
+{% block content %}
+
+<!-- SERVICES HERO -->
+<section class="services-page-hero section">
+    <div class="container">
+        <span class="section-label">02 / MY SERVICES</span>
+
+        <h1 class="section-title">
+            Turning ideas into
+            <span>digital experiences.</span>
+        </h1>
+
+        <p class="section-description">
+            From building web applications and cloud infrastructure
+            to creating visual content and digital marketing solutions,
+            I help bring ideas to life.
+        </p>
+    </div>
+</section>
+
+
+<!-- WEB DEVELOPMENT -->
+<section class="service-detail section" id="web-development">
+    <div class="container service-detail-grid">
+
+        <div class="service-detail-heading">
+            <span class="section-label">01 / DEVELOPMENT</span>
+            <h2>Web Development</h2>
+            <p>
+                Building responsive, functional and user-friendly
+                websites and web applications tailored to your needs.
+            </p>
+        </div>
+
+        <div class="service-detail-content">
+            <h3>What I offer</h3>
+
+            <ul>
+                <li>Business and portfolio websites</li>
+                <li>Python and Django web applications</li>
+                <li>Responsive frontend development</li>
+                <li>Database integration</li>
+                <li>Website maintenance and improvements</li>
+            </ul>
+
+            <h3>Technologies</h3>
+
+            <div class="service-tags">
+                <span>Python</span>
+                <span>Django</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Bootstrap</span>
+                <span>SQLite</span>
+                <span>PostgreSQL</span>
+            </div>
+
+            <a href="{% url 'home' %}#contact" class="service-link">
+                Discuss Your Project ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CLOUD & DEVOPS -->
+<section class="service-detail section" id="cloud-devops">
+    <div class="container service-detail-grid">
+
+        <div class="service-detail-heading">
+            <span class="section-label">02 / INFRASTRUCTURE</span>
+            <h2>Cloud & DevOps</h2>
+            <p>
+                Supporting reliable deployments and scalable
+                infrastructure through cloud technologies and
+                automation practices.
+            </p>
+        </div>
+
+        <div class="service-detail-content">
+            <h3>What I offer</h3>
+
+            <ul>
+                <li>AWS cloud infrastructure setup</li>
+                <li>Docker containerization</li>
+                <li>CI/CD pipeline implementation</li>
+                <li>Kubernetes deployment support</li>
+                <li>Infrastructure as Code with Terraform</li>
+                <li>Monitoring and logging setup</li>
+            </ul>
+
+            <h3>Tools & Technologies</h3>
+
+            <div class="service-tags">
+                <span>AWS</span>
+                <span>Docker</span>
+                <span>Kubernetes</span>
+                <span>Jenkins</span>
+                <span>Terraform</span>
+                <span>GitHub</span>
+                <span>Prometheus</span>
+                <span>Grafana</span>
+            </div>
+
+            <a href="{% url 'home' %}#contact" class="service-link">
+                Discuss Your Project ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PHOTOGRAPHY -->
+<section class="service-detail section" id="photography">
+    <div class="container service-detail-grid">
+
+        <div class="service-detail-heading">
+            <span class="section-label">03 / VISUAL CREATIVITY</span>
+            <h2>Photography & Editing</h2>
+            <p>
+                Capturing meaningful moments and transforming
+                photographs through creative editing and
+                professional visual treatments.
+            </p>
+        </div>
+
+        <div class="service-detail-content">
+            <h3>What I offer</h3>
+
+            <ul>
+                <li>Portrait and model photography</li>
+                <li>Event and function photography</li>
+                <li>Personal and client photoshoots</li>
+                <li>Photo retouching and enhancement</li>
+                <li>Colour correction and cinematic grading</li>
+                <li>Creative photo compositions</li>
+            </ul>
+
+            <h3>Creative Services</h3>
+
+            <div class="service-tags">
+                <span>Portraits</span>
+                <span>Events</span>
+                <span>Retouching</span>
+                <span>Colour Grading</span>
+                <span>Photo Editing</span>
+                <span>Creative Design</span>
+            </div>
+
+            <a href="{% url 'home' %}#contact" class="service-link">
+                Book a Photoshoot ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DIGITAL MARKETING -->
+<section class="service-detail section" id="digital-marketing">
+    <div class="container service-detail-grid">
+
+        <div class="service-detail-heading">
+            <span class="section-label">04 / DIGITAL GROWTH</span>
+            <h2>Digital Marketing</h2>
+            <p>
+                Helping businesses build their digital presence
+                through engaging content, creative communication
+                and social media strategies.
+            </p>
+        </div>
+
+        <div class="service-detail-content">
+            <h3>What I offer</h3>
+
+            <ul>
+                <li>Social media account management</li>
+                <li>Social media post and story designs</li>
+                <li>Content planning and creation</li>
+                <li>Promotional creatives and campaigns</li>
+                <li>Paid advertising campaign support</li>
+                <li>Brand communication and visual consistency</li>
+            </ul>
+
+            <h3>Marketing Services</h3>
+
+            <div class="service-tags">
+                <span>Social Media</span>
+                <span>Content Creation</span>
+                <span>Creative Design</span>
+                <span>Paid Advertising</span>
+                <span>Campaigns</span>
+            </div>
+
+            <a href="{% url 'home' %}#contact" class="service-link">
+                Grow Your Business ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="services-cta section">
+    <div class="container">
+        <span class="section-label">HAVE A PROJECT IN MIND?</span>
+
+        <h2>
+            Let's create something
+            <span>meaningful together.</span>
+        </h2>
+
+        <a href="{% url 'home' %}#contact" class="btn btn-primary">
+            Let's Talk ↗
+        </a>
+    </div>
+</section>
+
+{% endblock %}

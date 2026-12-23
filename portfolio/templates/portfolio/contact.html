@@ -1,0 +1,277 @@
+
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+
+<section class="contact-section">
+    <div class="container">
+
+        <!-- Contact Page Heading -->
+        <div class="contact-heading">
+            <span class="section-eyebrow">GET IN TOUCH</span>
+
+            <h1>
+                Let's build something
+                <span>meaningful.</span>
+            </h1>
+
+            <p>
+                Have a project in mind or looking for someone to collaborate
+                with? I'd love to hear from you. Share your ideas and
+                let's make them happen.
+            </p>
+        </div>
+
+        <!-- Contact Split Layout -->
+        <div class="contact-layout">
+
+            <!-- Left: Contact Information -->
+            <div class="contact-info">
+
+                <span class="contact-subtitle">CONTACT INFORMATION</span>
+
+                <h2>Let's start a conversation.</h2>
+
+                <p class="contact-description">
+                    Whether it's a website, cloud infrastructure,
+                    automation project or creative collaboration,
+                    feel free to reach out.
+                </p>
+
+                <div class="contact-details">
+
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">✉</span>
+
+                        <div>
+                            <span class="contact-detail-label">EMAIL</span>
+                            <a href="mailto:suryaprakash.r1006@gmail.com">
+                                suryaprakash.r1006@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">⌖</span>
+
+                        <div>
+                            <span class="contact-detail-label">LOCATION</span>
+                            <p>Ranipet, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">◷</span>
+
+                        <div>
+                            <span class="contact-detail-label">AVAILABILITY</span>
+                            <p>Open to freelance projects and collaborations</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="contact-socials">
+                    <span class="contact-detail-label">FIND ME ONLINE</span>
+
+                    <div class="contact-social-links">
+                        <a href="https://www.linkedin.com/in/suryaprakash-r/"
+                           target="_blank"
+                           rel="noopener noreferrer">LinkedIn ↗</a>
+
+                        <a href="https://github.com/suryaprakash-r"
+                           target="_blank"
+                           rel="noopener noreferrer">GitHub ↗</a>
+
+                        <a href="https://www.instagram.com/surya__ash/"
+                           target="_blank"
+                           rel="noopener noreferrer">Instagram ↗</a>
+                    </div>
+                </div>
+
+                <div class="contact-note">
+                    <span>✳</span>
+                    <p>
+                        Every great project starts with a conversation.
+                        Tell me what you're thinking.
+                    </p>
+                </div>
+
+
+                <!-- Services Showcase -->
+                <div class="contact-services">
+
+                    <span class="contact-detail-label">
+                        WHAT I CAN HELP YOU WITH
+                    </span>
+
+                    <h3>Turning ideas into practical solutions.</h3>
+
+                    <div class="contact-services-grid">
+
+                        <div class="contact-service-item">
+                            <span class="service-icon">☁</span>
+                            <h4>Cloud & DevOps</h4>
+                            <p>Cloud infrastructure, CI/CD and automation.</p>
+                        </div>
+
+                        <div class="contact-service-item">
+                            <span class="service-icon">&lt;/&gt;</span>
+                            <h4>Web Development</h4>
+                            <p>Modern websites and Django applications.</p>
+                        </div>
+
+                        <div class="contact-service-item">
+                            <span class="service-icon">⌘</span>
+                            <h4>Python Development</h4>
+                            <p>Backend development and scripting.</p>
+                        </div>
+
+                        <div class="contact-service-item">
+                            <span class="service-icon">◎</span>
+                            <h4>Photography & Editing</h4>
+                            <p>Portraits, events and creative visuals.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <!-- Right: Enquiry Form -->
+            <div class="contact-form-wrapper">
+
+                <div class="contact-form-heading">
+                    <span class="contact-subtitle">PROJECT ENQUIRY</span>
+                    <h2>Tell me about your project.</h2>
+                    <p>Fill in the details below. I'll get back to you soon.</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="contact-alert contact-alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{% url 'contact' %}"
+                      class="contact-form">
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    <div class="contact-form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">
+                                Your Name <span>*</span>
+                            </label>
+
+                            {{ form.name }}
+                            {{ form.name.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">
+                                Email Address <span>*</span>
+                            </label>
+
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.company_name.id_for_label }}">
+                            Company Name
+                        </label>
+
+                        {{ form.company_name }}
+                        {{ form.company_name.errors }}
+                    </div>
+
+                    <div class="contact-form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.service.id_for_label }}">
+                                Service Required <span>*</span>
+                            </label>
+
+                            {{ form.service }}
+                            {{ form.service.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.budget.id_for_label }}">
+                                Estimated Budget
+                            </label>
+
+                            {{ form.budget }}
+                            {{ form.budget.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.project_details.id_for_label }}">
+                            Project Details <span>*</span>
+                        </label>
+
+                        {{ form.project_details }}
+                        {{ form.project_details.errors }}
+                    </div>
+
+                    <button type="submit" class="contact-submit-btn">
+                        Send Enquiry <span>↗</span>
+                    </button>
+
+                    <p class="contact-form-disclaimer">
+                        Your information will only be used to respond
+                        to your enquiry.
+                    </p>
+
+                </form>
+
+                <!-- What Happens Next -->
+                <div class="contact-next-steps">
+
+                    <span class="contact-detail-label">WHAT HAPPENS NEXT?</span>
+
+                    <div class="next-step">
+                        <span>01</span>
+                        <div>
+                            <h4>Enquiry received</h4>
+                            <p>I'll review your project requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="next-step">
+                        <span>02</span>
+                        <div>
+                            <h4>Let's connect</h4>
+                            <p>We'll discuss your ideas and expectations.</p>
+                        </div>
+                    </div>
+
+                    <div class="next-step">
+                        <span>03</span>
+                        <div>
+                            <h4>Plan the project</h4>
+                            <p>We'll discuss the scope and next steps.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

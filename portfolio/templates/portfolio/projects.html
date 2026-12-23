@@ -1,0 +1,115 @@
+
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+
+<section class="projects-page section">
+    <div class="container">
+
+        <div class="section-label">MY PORTFOLIO</div>
+
+        <h1 class="section-title">
+            Projects that bring ideas to life.
+        </h1>
+
+        <p class="projects-intro">
+            A collection of applications, cloud implementations
+            and creative work built with passion and purpose.
+        </p>
+
+        <!-- Category Filters -->
+
+        <div class="project-filters">
+
+            <a href="{% url 'project_list' %}"
+               class="filter-btn {% if not selected_category %}active{% endif %}">
+                All Projects
+            </a>
+
+            {% for value, label in categories %}
+                <a href="?category={{ value }}"
+                   class="filter-btn {% if selected_category == value %}active{% endif %}">
+                    {{ label }}
+                </a>
+            {% endfor %}
+
+        </div>
+
+        <!-- Project Cards -->
+
+        <div class="projects-grid">
+
+            {% for project in projects %}
+
+            <article class="project-card">
+
+                <div class="project-image">
+
+                    {% if project.thumbnail %}
+                        <img src="{{ project.thumbnail.url }}"
+                             alt="{{ project.title }}">
+                    {% else %}
+                        <div class="project-placeholder">
+                            <span>{{ project.title }}</span>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="project-content">
+
+                    <span class="project-category">
+                        {{ project.get_category_display }}
+                    </span>
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>{{ project.short_description }}</p>
+
+                    <div class="project-technologies">
+                        {% for technology in project.technology_list %}
+                            <span class="tech-badge">
+                                {{ technology }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="project-links">
+
+                        {% if project.github_url %}
+                            <a href="{{ project.github_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                GitHub ↗
+                            </a>
+                        {% endif %}
+
+                        {% if project.live_url %}
+                            <a href="{{ project.live_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Visit Site ↗
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="projects-empty">
+                <h3>No projects found.</h3>
+                <p>Try another category or check back later.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

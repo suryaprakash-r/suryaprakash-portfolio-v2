@@ -1,0 +1,190 @@
+
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+
+<section class="creative-section section">
+    <div class="container">
+
+        <div class="creative-header">
+            <div class="section-label">CREATIVE PORTFOLIO</div>
+
+            <h1 class="section-title">
+                Moments captured.<br>
+                Stories remembered.
+            </h1>
+
+            <p class="creative-intro">
+                A collection of portraits, events and creative frames
+                captured through my lens.
+            </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="creative-filters">
+            <a href="{% url 'creative_works' %}"
+               class="filter-btn {% if not selected_category %}active{% endif %}">
+                All Works
+            </a>
+
+            {% for value, label in categories %}
+                <a href="?category={{ value }}"
+                   class="filter-btn {% if selected_category == value %}active{% endif %}">
+                    {{ label }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Creative Works -->
+        <div class="creative-grid">
+
+            {% for work in creative_works %}
+
+            <article class="creative-card">
+
+                <div class="creative-cover">
+                    <img src="{{ work.cover_image.url }}"
+                         alt="{{ work.title }}"
+                         style="object-position: {{ work.cover_position }};"
+                         loading="lazy">
+                </div>
+
+                <div class="creative-content">
+
+                    <span class="creative-category">
+                        {{ work.get_category_display }}
+                    </span>
+
+                    <h2>{{ work.title }}</h2>
+
+                    {% if work.description %}
+                        <p>{{ work.description|linebreaksbr }}</p>
+                    {% endif %}
+
+                    <!-- Creative Gallery -->
+                    {% if work.images.all %}
+                    <div class="creative-gallery">
+
+                        {% for image in work.images.all %}
+
+                            {% if forloop.counter <= 5 %}
+
+                                <a href="{{ image.image.url }}"
+                                class="creative-gallery-item lightbox-trigger"
+                                data-image="{{ image.image.url }}"
+                                data-caption="{{ image.caption|default:work.title }}">
+
+                                    <img src="{{ image.image.url }}"
+                                        alt="{{ work.title }}"
+                                        loading="lazy">
+
+                                </a>
+
+                            {% elif forloop.counter == 6 %}
+
+                                <a href="{{ image.image.url }}"
+                                class="creative-gallery-item creative-gallery-more lightbox-trigger"
+                                data-image="{{ image.image.url }}"
+                                data-caption="{{ image.caption|default:work.title }}">
+
+                                    <img src="{{ image.image.url }}"
+                                        alt="{{ work.title }}"
+                                        loading="lazy">
+
+                                    <span class="creative-more-overlay">
+                                        +{{ work.images.count|add:"-5" }}
+                                    </span>
+
+                                </a>
+
+                            {% else %}
+
+                                <a href="{{ image.image.url }}"
+                                class="creative-gallery-hidden lightbox-trigger"
+                                data-image="{{ image.image.url }}"
+                                data-caption="{{ image.caption|default:work.title }}">
+                                </a>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+                    {% endif %}
+
+                    <!-- Instagram Credits -->
+                    {% if work.model_instagram or work.photographer_instagram %}
+                    <div class="creative-credits">
+
+                        <span class="credits-label">INSTAGRAM CREDITS</span>
+
+                        {% if work.model_instagram %}
+                        <a href="{{ work.model_instagram }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <span>Inframe</span>
+                            <span>View Model ↗</span>
+                        </a>
+                        {% endif %}
+
+                        {% if work.photographer_instagram %}
+                        <a href="{{ work.photographer_instagram }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <span>Photography</span>
+                            <span>View Photographer ↗</span>
+                        </a>
+                        {% endif %}
+
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="creative-empty">
+                <h2>No creative works available yet.</h2>
+                <p>New frames and creative projects are coming soon.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Photo Lightbox -->
+<div class="lightbox" id="photoLightbox" aria-hidden="true">
+
+    <button class="lightbox-close" id="lightboxClose"
+            aria-label="Close gallery">
+        &times;
+    </button>
+
+    <button class="lightbox-nav lightbox-prev"
+            id="lightboxPrev" aria-label="Previous photo">
+        &#8592;
+    </button>
+
+    <div class="lightbox-content">
+
+        <img src="" id="lightboxImage" alt="">
+
+        <p id="lightboxCaption"></p>
+
+        <span id="lightboxCounter"></span>
+
+    </div>
+
+    <button class="lightbox-nav lightbox-next"
+            id="lightboxNext" aria-label="Next photo">
+        &#8594;
+    </button>
+
+</div>
+
+{% endblock %}

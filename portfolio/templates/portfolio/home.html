@@ -1,12 +1,486 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suryaprakash R | Freelancer</title>
-</head>
-<body>
-    <h1>Suryaprakash R</h1>
-    <p>Web Development | Cloud & DevOps | Photography | Digital Marketing</p>
-</body>
-</html>
+
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Suryaprakash R | Freelancer & Creative Professional{% endblock %}
+
+{% block content %}
+
+<section class="hero-section" id="home">
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <span class="section-label">
+                HELLO, I'M SURYA
+            </span>
+
+            <h1>
+                Building digital
+                <span>experiences.</span>
+                Creating visual stories.
+            </h1>
+
+            <p class="hero-description">
+                I'm Suryaprakash R, a freelancer passionate about
+                building web applications, cloud infrastructure
+                and creative digital experiences.
+            </p>
+
+            <div class="hero-services">
+                <span>WEB DEVELOPMENT</span>
+                <span>CLOUD & DEVOPS</span>
+                <span>PHOTOGRAPHY</span>
+                <span>DIGITAL MARKETING</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work <span>↗</span>
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Let's Talk
+                </a>
+            </div>
+
+            <div class="hero-location">
+                <span class="availability-dot"></span>
+                Available for freelance projects
+                <span class="location-divider">·</span>
+                Chennai, India
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-image-frame">
+                <img
+                    src="{% static 'portfolio/images/profile.png' %}"
+                    alt="Suryaprakash R - Freelancer"
+                    class="hero-image"
+                >
+            </div>
+
+            <div class="hero-image-caption">
+                <span>CREATIVE MINDSET</span>
+                <span>TECHNICAL APPROACH.</span>
+            </div>
+
+            <div class="hero-image-decoration"></div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section section" id="about">
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-heading">
+                <span class="section-label">01 / ABOUT ME</span>
+
+                <h2 class="section-title">
+                    Technology meets
+                    <span>creativity.</span>
+                </h2>
+
+                <p class="about-intro">
+                    I'm Suryaprakash R, a technology enthusiast and
+                    creative freelancer passionate about building
+                    meaningful digital experiences.
+                </p>
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    My work brings together software development,
+                    cloud technologies and visual creativity. I enjoy
+                    solving technical challenges while creating
+                    experiences that are useful, functional and visually
+                    engaging.
+                </p>
+
+                <p>
+                    From developing web applications with Python and
+                    Django to working with AWS and DevOps tools, I
+                    focus on building reliable digital solutions.
+                </p>
+
+                <p>
+                    Beyond technology, I explore photography, photo
+                    editing and creative design, turning ideas into
+                    compelling visual stories.
+                </p>
+
+                <a href="#contact" class="about-link">
+                    Let's work together <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Expertise Cards -->
+        <div class="about-expertise">
+
+            <article class="expertise-card">
+                <span class="expertise-number">01</span>
+                <div class="expertise-icon">⌘</div>
+
+                <h3>Development</h3>
+
+                <p>
+                    Building responsive websites and web applications
+                    using Python, Django and modern web technologies.
+                </p>
+
+                <div class="expertise-tags">
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>HTML & CSS</span>
+                </div>
+            </article>
+
+            <article class="expertise-card">
+                <span class="expertise-number">02</span>
+                <div class="expertise-icon">☁</div>
+
+                <h3>Cloud & DevOps</h3>
+
+                <p>
+                    Working with cloud infrastructure, automation,
+                    containers and CI/CD workflows.
+                </p>
+
+                <div class="expertise-tags">
+                    <span>AWS</span>
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                </div>
+            </article>
+
+            <article class="expertise-card">
+                <span class="expertise-number">03</span>
+                <div class="expertise-icon">◉</div>
+
+                <h3>Photography</h3>
+
+                <p>
+                    Capturing portraits, events and creative moments
+                    through photography and thoughtful editing.
+                </p>
+
+                <div class="expertise-tags">
+                    <span>Portraits</span>
+                    <span>Events</span>
+                    <span>Editing</span>
+                </div>
+            </article>
+
+            <article class="expertise-card">
+                <span class="expertise-number">04</span>
+                <div class="expertise-icon">✳</div>
+
+                <h3>Digital Marketing</h3>
+
+                <p>
+                    Creating engaging digital content, promotional
+                    designs and social media experiences.
+                </p>
+
+                <div class="expertise-tags">
+                    <span>Social Media</span>
+                    <span>Design</span>
+                    <span>Content</span>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- SERVICES SECTION -->
+<section class="services-section section" id="services">
+    <div class="container">
+
+        <div class="services-heading">
+            <div>
+                <span class="section-label">02 / WHAT I DO</span>
+
+                <h2 class="section-title">
+                    Services built around
+                    <span>your ideas.</span>
+                </h2>
+
+                <p class="section-description">
+                    Combining technology and creativity to deliver
+                    practical digital solutions for individuals
+                    and businesses.
+                </p>
+            </div>
+
+            <div class="services-heading-actions">
+
+                <a href="{% url 'services' %}" class="btn btn-outline">
+                    Explore All Services ↗
+                </a>
+
+                <a href="{% url 'project_list' %}" class="btn btn-outline">
+                    View All Projects ↗
+                </a>
+
+            </div>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- Web Development -->
+            <article class="service-card">
+                <div class="service-card-top">
+                    <span class="service-icon">⌘</span>
+                    <span class="service-number">01</span>
+                </div>
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Designing and developing responsive websites
+                    and web applications tailored to your business
+                    requirements.
+                </p>
+
+                <div class="service-tags">
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>Frontend</span>
+                </div>
+
+                <a href="{% url 'services' %}#web-development"
+                   class="service-link">
+                    View Details <span>↗</span>
+                </a>
+            </article>
+
+            <!-- Cloud & DevOps -->
+            <article class="service-card">
+                <div class="service-card-top">
+                    <span class="service-icon">☁</span>
+                    <span class="service-number">02</span>
+                </div>
+
+                <h3>Cloud & DevOps</h3>
+
+                <p>
+                    Building cloud infrastructure and automation
+                    workflows with reliable deployment and
+                    monitoring practices.
+                </p>
+
+                <div class="service-tags">
+                    <span>AWS</span>
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                </div>
+
+                <a href="{% url 'services' %}#cloud-devops"
+                   class="service-link">
+                    View Details <span>↗</span>
+                </a>
+            </article>
+
+            <!-- Photography -->
+            <article class="service-card">
+                <div class="service-card-top">
+                    <span class="service-icon">◉</span>
+                    <span class="service-number">03</span>
+                </div>
+
+                <h3>Photography & Editing</h3>
+
+                <p>
+                    Capturing portraits and events, with professional
+                    retouching, colour balancing and creative
+                    photo editing.
+                </p>
+
+                <div class="service-tags">
+                    <span>Portraits</span>
+                    <span>Events</span>
+                    <span>Retouching</span>
+                </div>
+
+                <a href="{% url 'services' %}#photography"
+                   class="service-link">
+                    View Details <span>↗</span>
+                </a>
+            </article>
+
+            <!-- Digital Marketing -->
+            <article class="service-card">
+                <div class="service-card-top">
+                    <span class="service-icon">✳</span>
+                    <span class="service-number">04</span>
+                </div>
+
+                <h3>Digital Marketing</h3>
+
+                <p>
+                    Helping businesses strengthen their online
+                    presence through social media, content and
+                    creative promotional campaigns.
+                </p>
+
+                <div class="service-tags">
+                    <span>Social Media</span>
+                    <span>Content</span>
+                    <span>Advertising</span>
+                </div>
+
+                <a href="{% url 'services' %}#digital-marketing"
+                   class="service-link">
+                    View Details <span>↗</span>
+                </a>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section class="projects-section section" id="projects">
+    <div class="container">
+
+        <div class="section-label">SELECTED WORK</div>
+
+        <div class="projects-heading">
+
+            <h2 class="section-title">
+                Projects that bring ideas to life.
+            </h2>
+
+            <div class="projects-heading-actions">
+
+                <a href="{% url 'project_list' %}" class="btn btn-outline">
+                    View All Projects ↗
+                </a>
+
+                <div class="project-slider-controls">
+                    <button
+                        type="button"
+                        class="slider-btn"
+                        id="projectPrev"
+                        aria-label="Previous projects">
+                        ←
+                    </button>
+
+                    <button
+                        type="button"
+                        class="slider-btn"
+                        id="projectNext"
+                        aria-label="Next projects">
+                        →
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="projects-slider-wrapper">
+
+            <div class="projects-slider-track" id="projectsSlider">
+
+                {% for project in featured_projects %}
+
+                <article class="project-card">
+
+                    <div class="project-image">
+
+                        {% if project.thumbnail %}
+                            <img
+                                src="{{ project.thumbnail.url }}"
+                                alt="{{ project.title }}"
+                            >
+                        {% else %}
+                            <div class="project-placeholder">
+                                <span>{{ project.title }}</span>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-category">
+                            {{ project.get_category_display }}
+                        </span>
+
+                        <h3>{{ project.title }}</h3>
+
+                        <p>{{ project.short_description }}</p>
+
+                        <div class="project-technologies">
+
+                            {% for technology in project.technology_list %}
+                                <span class="tech-badge">
+                                    {{ technology }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="project-links">
+
+                            {% if project.github_url %}
+                                <a
+                                    href="{{ project.github_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    GitHub ↗
+                                </a>
+                            {% endif %}
+
+                            {% if project.live_url %}
+                                <a
+                                    href="{{ project.live_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Visit Site ↗
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <p>No featured projects available yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+{% endblock %}
