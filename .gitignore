@@ -16,6 +16,9 @@ media/
 .env
 .env.*
 
+# Allow example environment file
+!.env.example
+
 # IDE
 .vscode/
 .idea/
@@ -23,3 +26,6 @@ media/
 # OS
 .DS_Store
 Thumbs.db
+
+# Collected static files
+/staticfiles/

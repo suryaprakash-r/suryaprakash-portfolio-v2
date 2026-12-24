@@ -103,6 +103,54 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+/* =========================================
+   HOMEPAGE CREATIVE WORKS SLIDER
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.getElementById("creativeSlider");
+    const prevButton = document.getElementById("creativePrev");
+    const nextButton = document.getElementById("creativeNext");
+
+    if (!slider || !prevButton || !nextButton) return;
+
+    function getScrollAmount() {
+        const card = slider.querySelector(".home-creative-card");
+        if (!card) return slider.clientWidth;
+
+        const gap = parseFloat(getComputedStyle(slider).gap) || 0;
+
+        return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateButtons() {
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+        prevButton.disabled = slider.scrollLeft <= 2;
+        nextButton.disabled = slider.scrollLeft >= maxScroll - 2;
+    }
+
+    nextButton.addEventListener("click", function () {
+        slider.scrollBy({
+            left: getScrollAmount(),
+            behavior: "smooth"
+        });
+    });
+
+    prevButton.addEventListener("click", function () {
+        slider.scrollBy({
+            left: -getScrollAmount(),
+            behavior: "smooth"
+        });
+    });
+
+    slider.addEventListener("scroll", updateButtons);
+    window.addEventListener("resize", updateButtons);
+
+    slider.scrollLeft = 0;
+    updateButtons();
+});
+
 /* =====================================
    CREATIVE PHOTO LIGHTBOX
 ===================================== */

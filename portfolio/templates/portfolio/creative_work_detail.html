@@ -1,0 +1,268 @@
+
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+
+<section class="creative-detail-page section">
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="creative-detail-breadcrumb">
+            <a href="{% url 'project_list' %}">Projects</a>
+            <span> / </span>
+            <a href="{% url 'creative_works' %}">Creative Works</a>
+            <span> / </span>
+            <span>{{ creative_work.title }}</span>
+        </div>
+
+        <!-- Project Header -->
+        <div class="creative-detail-header">
+
+            <span class="section-label">
+                {{ creative_work.get_category_display }}
+            </span>
+
+            <h1 class="section-title">
+                {{ creative_work.title }}
+            </h1>
+
+            {% if creative_work.description %}
+                <p class="creative-detail-description">
+                    {{ creative_work.description }}
+                </p>
+            {% endif %}
+
+        </div>
+
+        <!-- Cover Image -->
+        <div class="creative-detail-cover">
+            <img
+                src="{{ creative_work.cover_image.url }}"
+                alt="{{ creative_work.title }}"
+                style="object-position: {{ creative_work.cover_position }};"
+            >
+        </div>
+
+
+        <!-- Project Information -->
+        {% if creative_work.project_story or creative_work.shoot_location or creative_work.editing_details %}
+
+        <section class="creative-project-info">
+
+            <div class="creative-project-info-heading">
+                <span class="section-label">BEHIND THE FRAME</span>
+                <h2>The story behind the work.</h2>
+            </div>
+
+            <div class="creative-project-info-grid">
+
+                {% if creative_work.project_story %}
+                <div class="creative-info-item">
+                    <span class="creative-info-label">PROJECT STORY</span>
+                    <p>{{ creative_work.project_story|linebreaksbr }}</p>
+                </div>
+                {% endif %}
+
+                {% if creative_work.shoot_location %}
+                <div class="creative-info-item">
+                    <span class="creative-info-label">LOCATION</span>
+                    <p>{{ creative_work.shoot_location }}</p>
+                </div>
+                {% endif %}
+
+                {% if creative_work.editing_details %}
+                <div class="creative-info-item">
+                    <span class="creative-info-label">EDITING & POST-PRODUCTION</span>
+                    <p>{{ creative_work.editing_details|linebreaksbr }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- Gallery -->
+        <div class="creative-detail-gallery-section">
+
+            <div class="creative-detail-gallery-heading">
+                <div>
+                    <span class="section-label">THE GALLERY</span>
+                    <h2>Captured moments.</h2>
+                </div>
+
+                <span class="gallery-count">
+                    {{ creative_work.images.count }} Photos
+                </span>
+            </div>
+
+            <div class="creative-gallery" id="creativeDetailGallery">
+
+                {% for image in creative_work.images.all %}
+
+                    <a href="{{ image.image.url }}"
+                       class="creative-gallery-item lightbox-trigger"
+                       data-image="{{ image.image.url }}"
+                       data-caption="{{ image.caption|default:creative_work.title }}">
+
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="{{ image.caption|default:creative_work.title }}"
+                            loading="lazy"
+                        >
+
+                    </a>
+
+                {% empty %}
+
+                    <p class="creative-detail-empty">
+                        Gallery images will be added soon.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Instagram Credits -->
+        {% if creative_work.model_instagram or creative_work.photographer_instagram %}
+
+            <div class="creative-credits">
+
+                <span class="credits-label">CREATIVE CREDITS</span>
+
+                {% if creative_work.model_instagram %}
+                    <a href="{{ creative_work.model_instagram }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>Inframe</span>
+                        <span>Instagram ↗</span>
+
+                    </a>
+                {% endif %}
+
+                {% if creative_work.photographer_instagram %}
+                    <a href="{{ creative_work.photographer_instagram }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>Photography</span>
+                        <span>Instagram ↗</span>
+
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Related Creative Works -->
+        {% if related_works %}
+
+        <section class="related-creative-works">
+
+            <div class="related-creative-heading">
+                <div>
+                    <span class="section-label">EXPLORE MORE</span>
+                    <h2>More creative stories.</h2>
+                    <p>Discover more work from this category.</p>
+                </div>
+
+                <a href="{% url 'creative_works' %}" class="related-view-all">
+                    View All Works ↗
+                </a>
+            </div>
+
+            <div class="related-creative-grid">
+
+                {% for work in related_works %}
+
+                <a href="{% url 'creative_work_detail' work.slug %}"
+                class="related-creative-card">
+
+                    <div class="related-creative-image">
+                        <img
+                            src="{{ work.cover_image.url }}"
+                            alt="{{ work.title }}"
+                            loading="lazy"
+                            style="object-position: {{ work.cover_position }};"
+                        >
+                    </div>
+
+                    <div class="related-creative-content">
+
+                        <span class="section-label">
+                            {{ work.get_category_display }}
+                        </span>
+
+                        <h3>{{ work.title }}</h3>
+
+                        {% if work.description %}
+                            <p>{{ work.description|truncatewords:16 }}</p>
+                        {% endif %}
+
+                        <span class="related-creative-link">
+                            Explore Project ↗
+                        </span>
+
+                    </div>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <!-- Back to Projects -->
+        <div class="creative-detail-back">
+
+            <a href="{% url 'project_list' %}" class="btn btn-outline">
+                ← Back to Projects
+            </a>
+
+            <a href="{% url 'creative_works' %}" class="btn btn-outline">
+                Explore Creative Works ↗
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Lightbox -->
+<div class="lightbox" id="photoLightbox" aria-hidden="true">
+
+    <button class="lightbox-close"
+            id="lightboxClose"
+            aria-label="Close gallery">&times;</button>
+
+    <button class="lightbox-nav lightbox-prev"
+            id="lightboxPrev"
+            aria-label="Previous photo">&#8592;</button>
+
+    <div class="lightbox-content">
+
+        <img src="" id="lightboxImage" alt="">
+
+        <p id="lightboxCaption"></p>
+
+        <span id="lightboxCounter"></span>
+
+    </div>
+
+    <button class="lightbox-nav lightbox-next"
+            id="lightboxNext"
+            aria-label="Next photo">&#8594;</button>
+
+</div>
+
+{% endblock %}

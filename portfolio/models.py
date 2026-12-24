@@ -77,11 +77,17 @@ class Project(models.Model):
 class CreativeWork(models.Model):
 
     CATEGORY_CHOICES = [
+        # Photography & Editing
         ("portrait", "Portrait Photography"),
         ("events", "Event Photography"),
         ("product", "Product Photography"),
         ("creative", "Creative Photography"),
         ("editing", "Photo Editing"),
+
+        # Digital Marketing
+        ("digital-marketing", "Digital Marketing"),
+
+        # Other
         ("other", "Other"),
     ]
 
@@ -101,6 +107,21 @@ class CreativeWork(models.Model):
 
     description = models.TextField(blank=True)
     
+    project_story = models.TextField(
+        blank=True,
+        help_text="Tell the story behind this photography project."
+    )
+
+    shoot_location = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Example: Marina Beach, Chennai."
+    )
+
+    editing_details = models.TextField(
+        blank=True,
+        help_text="Describe the editing, retouching or colour grading."
+    )
     model_instagram = models.URLField(
         blank=True,
         help_text="Model's Instagram profile URL (with permission)."

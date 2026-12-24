@@ -36,10 +36,10 @@
 
             <div class="hero-actions">
                 <a href="#projects" class="btn btn-primary">
-                    Explore My Work <span>↗</span>
+                    Explore My Work <span>⬇</span>
                 </a>
 
-                <a href="#contact" class="btn btn-outline">
+                <a href="{% url 'contact' %}" class="btn btn-outline">
                     Let's Talk
                 </a>
             </div>
@@ -119,7 +119,7 @@
                     compelling visual stories.
                 </p>
 
-                <a href="#contact" class="about-link">
+                <a href="{% url 'contact' %}" class="about-link">
                     Let's work together <span>↗</span>
                 </a>
 
@@ -479,6 +479,161 @@
         </div>
 
     </div>
+</section>
+
+
+<!-- FEATURED CREATIVE WORKS -->
+<section class="home-creative-section section" id="featured-creative">
+    <div class="container">
+
+        <div class="home-creative-heading">
+
+            <div>
+                <span class="section-label">04 / CREATIVE PORTFOLIO</span>
+
+                <h2 class="section-title">
+                    Moments captured.
+                    <span>Stories remembered.</span>
+                </h2>
+
+                <p class="section-description">
+                    A selection of photography, editing and creative
+                    projects that bring visual stories to life.
+                </p>
+            </div>
+
+            <div class="home-creative-heading-actions">
+
+            <a href="{% url 'creative_works' %}" class="btn btn-outline">
+                Explore All Works ↗
+            </a>
+
+            <div class="project-slider-controls">
+                <button
+                    type="button"
+                    class="slider-btn"
+                    id="creativePrev"
+                    aria-label="Previous creative works">
+                    ←
+                </button>
+
+                <button
+                    type="button"
+                    class="slider-btn"
+                    id="creativeNext"
+                    aria-label="Next creative works">
+                    →
+                </button>
+            </div>
+
+        </div>
+
+        </div>
+
+        <div class="projects-slider-wrapper">
+
+            <div class="projects-slider-track home-creative-grid"
+                id="creativeSlider">
+
+                {% for work in featured_creative_works %}
+
+                <article class="home-creative-card">
+
+                    <a href="{% url 'creative_work_detail' work.slug %}"
+                    class="home-creative-image">
+
+                        <img
+                            src="{{ work.cover_image.url }}"
+                            alt="{{ work.title }}"
+                            loading="lazy"
+                            style="object-position: {{ work.cover_position }};"
+                        >
+
+                    </a>
+
+                    <div class="home-creative-content">
+
+                        <span class="creative-category">
+                            {{ work.get_category_display }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'creative_work_detail' work.slug %}">
+                                {{ work.title }}
+                            </a>
+                        </h3>
+
+                        {% if work.description %}
+                            <p>{{ work.description|truncatewords:20 }}</p>
+                        {% endif %}
+
+                        <a href="{% url 'creative_work_detail' work.slug %}"
+                        class="service-link">
+                            View Project <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <p class="home-creative-empty">
+                    New creative projects are coming soon.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="home-creative-bottom">
+            <a href="{% url 'creative_works' %}" class="btn btn-outline">
+                Explore My Creative Portfolio ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="home-cta-section">
+
+    <div class="container">
+
+        <div class="home-cta-content">
+
+            <span class="section-label">LET'S CREATE SOMETHING</span>
+
+            <h2>
+                Have an idea?
+                <span>Let's bring it to life.</span>
+            </h2>
+
+            <p>
+                Whether you need a web application, cloud solution,
+                photography or creative digital services,
+                let's discuss how we can work together.
+            </p>
+
+            <div class="home-cta-actions">
+
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    Start a Project <span>↗</span>
+                </a>
+
+                <a href="{% url 'services' %}" class="btn btn-outline">
+                    Explore Services
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
 

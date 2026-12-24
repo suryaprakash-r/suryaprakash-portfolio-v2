@@ -41,71 +41,126 @@
 
             {% for project in projects %}
 
-            <article class="project-card">
+                <article class="project-card">
 
-                <div class="project-image">
+                    <div class="project-image">
 
-                    {% if project.thumbnail %}
-                        <img src="{{ project.thumbnail.url }}"
-                             alt="{{ project.title }}">
-                    {% else %}
-                        <div class="project-placeholder">
-                            <span>{{ project.title }}</span>
+                        {% if project.thumbnail %}
+                            <img src="{{ project.thumbnail.url }}"
+                                 alt="{{ project.title }}">
+                        {% else %}
+                            <div class="project-placeholder">
+                                <span>{{ project.title }}</span>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-category">
+                            {{ project.get_category_display }}
+                        </span>
+
+                        <h3>{{ project.title }}</h3>
+
+                        <p>{{ project.short_description }}</p>
+
+                        <div class="project-technologies">
+                            {% for technology in project.technology_list %}
+                                <span class="tech-badge">
+                                    {{ technology }}
+                                </span>
+                            {% endfor %}
                         </div>
-                    {% endif %}
 
-                </div>
+                        <div class="project-links">
 
-                <div class="project-content">
+                            {% if project.github_url %}
+                                <a href="{{ project.github_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    GitHub ↗
+                                </a>
+                            {% endif %}
 
-                    <span class="project-category">
-                        {{ project.get_category_display }}
-                    </span>
+                            {% if project.live_url %}
+                                <a href="{{ project.live_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Visit Site ↗
+                                </a>
+                            {% endif %}
 
-                    <h3>{{ project.title }}</h3>
-
-                    <p>{{ project.short_description }}</p>
-
-                    <div class="project-technologies">
-                        {% for technology in project.technology_list %}
-                            <span class="tech-badge">
-                                {{ technology }}
-                            </span>
-                        {% endfor %}
-                    </div>
-
-                    <div class="project-links">
-
-                        {% if project.github_url %}
-                            <a href="{{ project.github_url }}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                GitHub ↗
-                            </a>
-                        {% endif %}
-
-                        {% if project.live_url %}
-                            <a href="{{ project.live_url }}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Visit Site ↗
-                            </a>
-                        {% endif %}
+                        </div>
 
                     </div>
 
-                </div>
-
-            </article>
-
-            {% empty %}
-
-            <div class="projects-empty">
-                <h3>No projects found.</h3>
-                <p>Try another category or check back later.</p>
-            </div>
+                </article>
 
             {% endfor %}
+
+
+            <!-- Photography & Digital Marketing Creative Works -->
+
+            {% for work in creative_works %}
+
+                <article class="project-card creative-project-card">
+
+                    <div class="project-image">
+
+                        <img src="{{ work.cover_image.url }}"
+                             alt="{{ work.title }}"
+                             style="object-position: {{ work.cover_position }};">
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-category">
+                            {{ work.get_category_display }}
+                        </span>
+
+                        <h3>{{ work.title }}</h3>
+
+                        <p>{{ work.description|default:"Explore this creative project and its gallery."|truncatewords:25 }}</p>
+
+                        <div class="project-technologies">
+
+                            {% if work.category == "digital-marketing" %}
+                                <span class="tech-badge">Digital Marketing</span>
+                                <span class="tech-badge">Creative Design</span>
+                                <span class="tech-badge">Content</span>
+                            {% else %}
+                                <span class="tech-badge">Photography</span>
+                                <span class="tech-badge">Photo Editing</span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="project-links">
+
+                            <a href="{% url 'creative_work_detail' work.slug %}">
+                                View Creative Work ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+
+            {% if not projects and not creative_works %}
+
+                <div class="projects-empty">
+                    <h3>No projects found.</h3>
+                    <p>Try another category or check back later.</p>
+                </div>
+
+            {% endif %}
 
         </div>
 

@@ -81,6 +81,7 @@ class CreativeImageInline(admin.TabularInline):
     fields = ("image", "caption", "display_order")
 
 
+
 @admin.register(CreativeWork)
 class CreativeWorkAdmin(admin.ModelAdmin):
 
@@ -101,6 +102,8 @@ class CreativeWorkAdmin(admin.ModelAdmin):
     search_fields = (
         "title",
         "description",
+        "project_story",
+        "shoot_location",
     )
 
     prepopulated_fields = {
@@ -124,6 +127,15 @@ class CreativeWorkAdmin(admin.ModelAdmin):
                 "category",
                 "description",
                 "cover_image",
+                "cover_position",
+            )
+        }),
+
+        ("Project Story & Production Details", {
+            "fields": (
+                "project_story",
+                "shoot_location",
+                "editing_details",
             )
         }),
 
@@ -145,7 +157,7 @@ class CreativeWorkAdmin(admin.ModelAdmin):
             "fields": ("created_at",)
         }),
     )
-    
+
     
 @admin.register(ContactEnquiry)
 class ContactEnquiryAdmin(admin.ModelAdmin):
