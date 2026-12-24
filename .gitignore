@@ -29,3 +29,7 @@ Thumbs.db
 
 # Collected static files
 /staticfiles/
+
+# Local database backups
+db.sqlite3.backup
+portfolio_backup.json
