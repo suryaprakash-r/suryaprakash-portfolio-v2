@@ -33,3 +33,12 @@ Thumbs.db
 # Local database backups
 db.sqlite3.backup
 portfolio_backup.json
+
+
+# OAuth credentials
+gmail_oauth_client.json*
+*oauth*.json
+
+# One-time migration scripts
+upload_media.py
+verify_media.py
